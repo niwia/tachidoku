@@ -23,4 +23,8 @@ https://raw.githubusercontent.com/niwia/tachidoku/main/dist/index.min.json
 - `HentaiRead`
 - `IMHentai`
 - `Naisho`
+- `PornPics`
+- `Rule34`
 - `SimplyHentai`
+- `XArtHunter`
+- `XAsiat`

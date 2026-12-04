@@ -1,0 +1,30 @@
+{
+	"info": {
+		"id": "multi.pornpics",
+		"name": "PornPics",
+		"version": 2,
+		"url": "https://www.pornpics.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"zh",
+			"es",
+			"de",
+			"fr",
+			"it",
+			"ru",
+			"ja"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		}
+	]
+}

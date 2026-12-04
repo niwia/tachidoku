@@ -1,0 +1,27 @@
+{
+	"info": {
+		"id": "multi.rule34",
+		"name": "Rule34",
+		"version": 1,
+		"url": "https://rule34.xxx",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"multi"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		},
+		{
+			"id": "pools",
+			"name": "Pools"
+		}
+	]
+}

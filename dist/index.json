@@ -182,6 +182,39 @@
       "minAppVersion": "0.8.3"
     },
     {
+      "id": "multi.pornpics",
+      "name": "PornPics",
+      "version": 2,
+      "iconURL": "icons/multi.pornpics-v2.png",
+      "downloadURL": "sources/multi.pornpics-v2.aix",
+      "languages": [
+        "en",
+        "zh",
+        "es",
+        "de",
+        "fr",
+        "it",
+        "ru",
+        "ja"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.pornpics.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.rule34",
+      "name": "Rule34",
+      "version": 1,
+      "iconURL": "icons/multi.rule34-v1.png",
+      "downloadURL": "sources/multi.rule34-v1.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://rule34.xxx",
+      "minAppVersion": "0.8.3"
+    },
+    {
       "id": "multi.simplyhentai",
       "name": "Simply Hentai",
       "version": 3,
@@ -201,6 +234,32 @@
       ],
       "contentRating": 2,
       "baseURL": "https://www.simply-hentai.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.xarthunter",
+      "name": "XArt Hunter",
+      "version": 1,
+      "iconURL": "icons/multi.xarthunter-v1.png",
+      "downloadURL": "sources/multi.xarthunter-v1.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.xarthunter.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.xasiatalbums",
+      "name": "XAsiat Albums",
+      "version": 1,
+      "iconURL": "icons/multi.xasiatalbums-v1.png",
+      "downloadURL": "sources/multi.xasiatalbums-v1.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.xasiat.com",
       "minAppVersion": "0.8.3"
     }
   ]

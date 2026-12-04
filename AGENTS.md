@@ -39,7 +39,7 @@ aidoku serve sources/*/*.aix
   ```
 - **GalleryAdults (`/popular/` 404s)**: On `asmhentai.com` and `hentaifox.com`, `/popular/` returns HTTP 404. Use `/language/english/popular/` instead. On `hentaifox.com`, `includes/sidebar.php` requires `X-Csrf-Token` + `Referer`, while `Top Rated` items are already present in `.middle_sidebar .item` on `/`.
 
-## Ported Sources (12)
+## Ported Sources (16)
 
 | Source | Keiyoushi Path | Version | Key Implementation Notes |
 | --- | --- | --- | --- |
@@ -54,7 +54,11 @@ aidoku serve sources/*/*.aix
 | `hentairead` | `src/en/hentairead` | 4 | WP `admin-ajax` term lookup, collections, base64 page list |
 | `imhentai` | `src/all/imhentai` | 16 | `GalleryAdults` (`imhentai.to`) |
 | `naisho` | `src/all/naisho` | 1 | Livewire grid/trending + `x-data` reader extraction (`naisho.moe`) |
+| `pornpics` | `src/all/pornpics` | 2 | JSON gallery pagination + dynamic categories/tags/pornstars/channels |
+| `rule34` | `src/all/rule34` | 1 | `rule34.xxx` Posts & Pools + `Request::send_all` for pool pages (Keiyoushi `versionCode=0`) |
 | `simplyhentai` | `src/all/simplyhentai` | 3 | `api.simply-hentai.com/v3` JSON API |
+| `xarthunter` | `src/all/xarthunter` | 1 | `Masonry` theme (`xarthunter.com`), Order/Quality/Tags filters (Keiyoushi `versionCode=0`) |
+| `xasiatalbums` | `src/all/xasiatalbums` | 1 | `www.xasiat.com` albums, XHR header on HTML/API requests |
 
 ## Blocked Sources (Do Not Port Without App-Level Support)
 
