@@ -22,7 +22,7 @@ aidoku package && mv package.aix <name>.aix && aidoku verify <name>.aix
 Rebuild `dist/`, `all-sources-aix.zip`, or serve locally over Wi-Fi:
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
-aidoku build sources/*/*.aix -o dist
+aidoku build -n "Library of Degens" sources/*/*.aix -o dist
 aidoku serve sources/*/*.aix
 ```
 
@@ -67,4 +67,4 @@ aidoku serve sources/*/*.aix
 1. Scaffold or update files under `sources/<name>/` (copy `.cargo/config.toml` and `Cargo.toml` pattern from `sources/asmhentai/`).
 2. Convert `res/icon.png` to 128×128 opaque PNG and set `"minAppVersion": "0.8.3"` + `"version"` in `res/source.json`.
 3. Run `aidoku package && mv package.aix <name>.aix && aidoku verify <name>.aix` and confirm every check prints `yes`.
-4. Rebuild `dist/` (`aidoku build sources/*/*.aix -o dist`) and refresh `all-sources-aix.zip` with all `sources/*/<name>.aix` files.
+4. Rebuild `dist/` (`aidoku build -n "Library of Degens" sources/*/*.aix -o dist`) and refresh `all-sources-aix.zip` with all `sources/*/<name>.aix` files.
