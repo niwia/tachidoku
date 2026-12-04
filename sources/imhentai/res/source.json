@@ -1,0 +1,37 @@
+{
+	"info": {
+		"id": "multi.imhentai",
+		"name": "IMHentai",
+		"version": 16,
+		"url": "https://imhentai.to",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"ja",
+			"es",
+			"fr",
+			"ko",
+			"de",
+			"ru"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		},
+		{
+			"id": "top_rated",
+			"name": "Top Rated"
+		},
+		{
+			"id": "downloaded",
+			"name": "Most Downloaded"
+		}
+	]
+}

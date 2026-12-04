@@ -1,0 +1,23 @@
+{
+	"info": {
+		"id": "multi.doujiva",
+		"name": "Doujiva",
+		"version": 2,
+		"url": "https://doujiva.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"multi"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		}
+	]
+}

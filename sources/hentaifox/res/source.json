@@ -1,0 +1,42 @@
+{
+	"info": {
+		"id": "multi.hentaifox",
+		"name": "HentaiFox",
+		"version": 10,
+		"url": "https://hentaifox.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"ja",
+			"zh",
+			"ko"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		},
+		{
+			"id": "top_rated",
+			"name": "Top Rated"
+		},
+		{
+			"id": "top_faved",
+			"name": "Most Faved"
+		},
+		{
+			"id": "top_fapped",
+			"name": "Most Fapped"
+		},
+		{
+			"id": "top_downloaded",
+			"name": "Most Downloaded"
+		}
+	]
+}

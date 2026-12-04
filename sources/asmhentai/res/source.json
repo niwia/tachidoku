@@ -1,0 +1,29 @@
+{
+	"info": {
+		"id": "multi.asmhentai",
+		"name": "AsmHentai",
+		"version": 3,
+		"url": "https://asmhentai.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"ja",
+			"zh"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		},
+		{
+			"id": "speechless",
+			"name": "Speechless"
+		}
+	]
+}

@@ -1,0 +1,43 @@
+{
+	"info": {
+		"id": "multi.akuma",
+		"name": "Akuma",
+		"version": 11,
+		"url": "https://akuma.moe",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"id",
+			"jv",
+			"ca",
+			"cs",
+			"da",
+			"de",
+			"et",
+			"es",
+			"eo",
+			"fr",
+			"it",
+			"hi",
+			"hu",
+			"nl",
+			"pl",
+			"pt",
+			"vi",
+			"tr",
+			"ru",
+			"uk",
+			"ar",
+			"ko",
+			"zh",
+			"ja"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		}
+	]
+}

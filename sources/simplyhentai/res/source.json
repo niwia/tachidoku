@@ -1,0 +1,32 @@
+{
+	"info": {
+		"id": "multi.simplyhentai",
+		"name": "Simply Hentai",
+		"version": 3,
+		"url": "https://www.simply-hentai.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"ja",
+			"zh",
+			"ko",
+			"es",
+			"ru",
+			"fr",
+			"de",
+			"it",
+			"pl"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		}
+	]
+}

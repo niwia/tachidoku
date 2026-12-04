@@ -1,0 +1,21 @@
+{
+	"info": {
+		"id": "multi.hentainame",
+		"name": "Hentai.name",
+		"version": 1,
+		"url": "https://www.hentai.name",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en",
+			"ja",
+			"zh"
+		]
+	},
+	"listings": [
+		{
+			"id": "new",
+			"name": "New"
+		}
+	]
+}

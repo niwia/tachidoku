@@ -1,0 +1,23 @@
+{
+	"info": {
+		"id": "en.hentainexus",
+		"name": "HentaiNexus",
+		"version": 22,
+		"url": "https://hentainexus.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		}
+	]
+}

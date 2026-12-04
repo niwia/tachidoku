@@ -1,0 +1,23 @@
+{
+	"info": {
+		"id": "en.eahentai",
+		"name": "EAHentai",
+		"version": 1,
+		"url": "https://eahentai.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en"
+		]
+	},
+	"listings": [
+		{
+			"id": "popular",
+			"name": "Popular"
+		},
+		{
+			"id": "latest",
+			"name": "Latest"
+		}
+	]
+}

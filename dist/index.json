@@ -1,0 +1,207 @@
+{
+  "name": "Source List",
+  "sources": [
+    {
+      "id": "en.eahentai",
+      "name": "EAHentai",
+      "version": 1,
+      "iconURL": "icons/en.eahentai-v1.png",
+      "downloadURL": "sources/en.eahentai-v1.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://eahentai.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "en.hentainexus",
+      "name": "HentaiNexus",
+      "version": 22,
+      "iconURL": "icons/en.hentainexus-v22.png",
+      "downloadURL": "sources/en.hentainexus-v22.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://hentainexus.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "en.hentairead",
+      "name": "HentaiRead",
+      "version": 4,
+      "iconURL": "icons/en.hentairead-v4.png",
+      "downloadURL": "sources/en.hentairead-v4.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://hentairead.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.akuma",
+      "name": "Akuma",
+      "version": 11,
+      "iconURL": "icons/multi.akuma-v11.png",
+      "downloadURL": "sources/multi.akuma-v11.aix",
+      "languages": [
+        "en",
+        "id",
+        "jv",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "et",
+        "es",
+        "eo",
+        "fr",
+        "it",
+        "hi",
+        "hu",
+        "nl",
+        "pl",
+        "pt",
+        "vi",
+        "tr",
+        "ru",
+        "uk",
+        "ar",
+        "ko",
+        "zh",
+        "ja"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://akuma.moe",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.asmhentai",
+      "name": "AsmHentai",
+      "version": 3,
+      "iconURL": "icons/multi.asmhentai-v3.png",
+      "downloadURL": "sources/multi.asmhentai-v3.aix",
+      "languages": [
+        "en",
+        "ja",
+        "zh"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://asmhentai.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.doujiva",
+      "name": "Doujiva",
+      "version": 2,
+      "iconURL": "icons/multi.doujiva-v2.png",
+      "downloadURL": "sources/multi.doujiva-v2.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://doujiva.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.hentaifox",
+      "name": "HentaiFox",
+      "version": 10,
+      "iconURL": "icons/multi.hentaifox-v10.png",
+      "downloadURL": "sources/multi.hentaifox-v10.aix",
+      "languages": [
+        "en",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://hentaifox.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.hentainame",
+      "name": "Hentai.name",
+      "version": 1,
+      "iconURL": "icons/multi.hentainame-v1.png",
+      "downloadURL": "sources/multi.hentainame-v1.aix",
+      "languages": [
+        "en",
+        "ja",
+        "zh"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.hentai.name",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.hentaipaw",
+      "name": "HentaiPaw",
+      "version": 1,
+      "iconURL": "icons/multi.hentaipaw-v1.png",
+      "downloadURL": "sources/multi.hentaipaw-v1.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://hentaipaw.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.imhentai",
+      "name": "IMHentai",
+      "version": 16,
+      "iconURL": "icons/multi.imhentai-v16.png",
+      "downloadURL": "sources/multi.imhentai-v16.aix",
+      "languages": [
+        "en",
+        "ja",
+        "es",
+        "fr",
+        "ko",
+        "de",
+        "ru"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://imhentai.to",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.naisho",
+      "name": "Naisho",
+      "version": 1,
+      "iconURL": "icons/multi.naisho-v1.png",
+      "downloadURL": "sources/multi.naisho-v1.aix",
+      "languages": [
+        "multi"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://naisho.moe",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "multi.simplyhentai",
+      "name": "Simply Hentai",
+      "version": 3,
+      "iconURL": "icons/multi.simplyhentai-v3.png",
+      "downloadURL": "sources/multi.simplyhentai-v3.aix",
+      "languages": [
+        "en",
+        "ja",
+        "zh",
+        "ko",
+        "es",
+        "ru",
+        "fr",
+        "de",
+        "it",
+        "pl"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.simply-hentai.com",
+      "minAppVersion": "0.8.3"
+    }
+  ]
+}
