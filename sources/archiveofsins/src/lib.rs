@@ -3,10 +3,12 @@ use aidoku::{
 	AidokuError, Chapter, CheckFilter, ContentRating, DeepLinkHandler, DeepLinkResult,
 	DynamicFilters, Filter, FilterValue, Home, HomeComponent, HomeComponentValue, HomeLayout,
 	Listing, ListingKind, ListingProvider, Manga, MangaPageResult, MangaStatus, Page, PageContent,
-	Result, SelectFilter, SortFilter, SortFilterDefault, Source, UpdateStrategy, Viewer,
+	Result, SelectFilter, SortFilter, SortFilterDefault, Source, TextFilter, UpdateStrategy,
+	Viewer,
 	alloc::{String, Vec, borrow::Cow, format, string::ToString, vec},
 	helpers::uri::encode_uri_component,
 	imports::{
+		defaults::{DefaultValue, defaults_get, defaults_set},
 		html::{Document, Element},
 		net::{Request, TimeUnit, set_rate_limit},
 	},
@@ -62,9 +64,12 @@ impl Source for ArchiveOfSins {
 		}
 
 		let mut board = String::from("_");
-		let mut images_only = true;
-		let mut op_only = false;
+		let mut media_filter = String::from("image");
+		let mut post_type = String::new();
+		let mut group_by_threads = false;
 		let mut sort_asc = false;
+		let mut subject = String::new();
+		let mut filename = String::new();
 
 		for filter in filters {
 			match filter {
@@ -73,48 +78,93 @@ impl Source for ArchiveOfSins {
 						board = value;
 					}
 				}
-				FilterValue::Check { id, value } if id == "images_only" => {
-					images_only = value == 1;
+				FilterValue::Select { id, value } if id == "media" => {
+					media_filter = value;
 				}
-				FilterValue::Check { id, value } if id == "op_only" => {
-					op_only = value == 1;
+				FilterValue::Select { id, value } if id == "post_type" => {
+					post_type = value;
+				}
+				FilterValue::Check { id, value } if id == "group_threads" => {
+					group_by_threads = value == 1;
 				}
 				FilterValue::Sort { id, index, .. } if id == "sort" => {
 					sort_asc = index == 1;
+				}
+				FilterValue::Text { id, value } if id == "subject" => {
+					subject = value.trim().to_string();
+				}
+				FilterValue::Text { id, value } if id == "filename" => {
+					filename = value.trim().to_string();
 				}
 				_ => {}
 			}
 		}
 
 		let page = page.max(1);
-		let url = if query_str.is_empty() {
+		let images_only = media_filter == "image";
+
+		// Browse board directly when no search text/subject/filename is given
+		if query_str.is_empty() && subject.is_empty() && filename.is_empty() {
 			let browse_board = if board == "_" { "s" } else { board.as_str() };
-			if page == 1 {
+			let url = if page == 1 {
 				format!("{BASE_URL}/{browse_board}/")
 			} else {
 				format!("{BASE_URL}/{browse_board}/page/{page}/")
+			};
+			let doc = get_html(&url)?;
+			return Ok(parse_posts_as_threads(&doc, images_only));
+		}
+
+		let doc = if page == 1 {
+			let mut params: Vec<String> = Vec::new();
+			if !query_str.is_empty() {
+				params.push(format!("text={}", encode_uri_component(&query_str)));
 			}
-		} else {
-			let mut u = format!(
-				"{BASE_URL}/{board}/search/text/{}/",
-				encode_uri_component(&query_str)
-			);
-			if images_only {
-				u.push_str("filter/image/");
+			if !subject.is_empty() {
+				params.push(format!("subject={}", encode_uri_component(&subject)));
 			}
-			if op_only {
-				u.push_str("type/op/");
+			if !filename.is_empty() {
+				params.push(format!("filename={}", encode_uri_component(&filename)));
+			}
+			if board != "_" {
+				params.push(format!("boards[]={}", encode_uri_component(&board)));
+			}
+			if !media_filter.is_empty() {
+				params.push(format!("filter={}", encode_uri_component(&media_filter)));
+			}
+			if !post_type.is_empty() {
+				params.push(format!("type={}", encode_uri_component(&post_type)));
+			}
+			if group_by_threads {
+				params.push(String::from("results=thread"));
 			}
 			if sort_asc {
-				u.push_str("order/asc/");
+				params.push(String::from("order=asc"));
 			}
-			if page > 1 {
-				u.push_str(&format!("page/{page}/"));
+			params.push(String::from("submit_search_global=Search+on+all+boards"));
+
+			let endpoint = format!("{BASE_URL}/{board}/search/");
+			let resp = Request::post(&endpoint)?
+				.header("Referer", BASE_URL)
+				.header("Content-Type", "application/x-www-form-urlencoded")
+				.body(params.join("&"))
+				.send()?;
+			let final_url = resp.get_url().unwrap_or(endpoint);
+			defaults_set("last_search_url", DefaultValue::String(final_url));
+			resp.get_html()?
+		} else {
+			let base_search = defaults_get::<String>("last_search_url").unwrap_or_default();
+			if base_search.is_empty() {
+				return Ok(MangaPageResult {
+					entries: Vec::new(),
+					has_next_page: false,
+				});
 			}
-			u
+			let trimmed = base_search.trim_end_matches('/');
+			let page_url = format!("{trimmed}/page/{page}/");
+			get_html(&page_url)?
 		};
 
-		let doc = get_html(&url)?;
 		Ok(parse_posts_as_threads(&doc, images_only))
 	}
 
@@ -224,7 +274,9 @@ impl Source for ArchiveOfSins {
 			return Ok(text_pages);
 		}
 
-		Err(AidokuError::message("No readable images or posts found in thread"))
+		Err(AidokuError::message(
+			"No readable images or posts found in thread",
+		))
 	}
 }
 
@@ -318,8 +370,8 @@ impl DynamicFilters for ArchiveOfSins {
 				title: Some(Cow::Borrowed("Order")),
 				can_ascend: false,
 				options: vec![
-					Cow::Borrowed("Newest first"),
-					Cow::Borrowed("Oldest first"),
+					Cow::Borrowed("Latest Posts First"),
+					Cow::Borrowed("Oldest Posts First"),
 				],
 				default: Some(SortFilterDefault {
 					index: 0,
@@ -337,18 +389,56 @@ impl DynamicFilters for ArchiveOfSins {
 				..Default::default()
 			}
 			.into(),
-			CheckFilter {
-				id: Cow::Borrowed("images_only"),
-				title: Some(Cow::Borrowed("Images / GIFs only")),
-				name: Some(Cow::Borrowed("Skip text-only & video-only posts")),
-				default: Some(true),
+			SelectFilter {
+				id: Cow::Borrowed("media"),
+				title: Some(Cow::Borrowed("Media")),
+				options: vec![
+					Cow::Borrowed("Only With Images"),
+					Cow::Borrowed("All Posts"),
+					Cow::Borrowed("Only Without Images"),
+				],
+				ids: Some(vec![
+					Cow::Borrowed("image"),
+					Cow::Borrowed(""),
+					Cow::Borrowed("text"),
+				]),
+				..Default::default()
+			}
+			.into(),
+			SelectFilter {
+				id: Cow::Borrowed("post_type"),
+				title: Some(Cow::Borrowed("Post Type")),
+				options: vec![
+					Cow::Borrowed("All"),
+					Cow::Borrowed("Only Opening Posts"),
+					Cow::Borrowed("Only Reply Posts"),
+				],
+				ids: Some(vec![
+					Cow::Borrowed(""),
+					Cow::Borrowed("op"),
+					Cow::Borrowed("posts"),
+				]),
 				..Default::default()
 			}
 			.into(),
 			CheckFilter {
-				id: Cow::Borrowed("op_only"),
-				title: Some(Cow::Borrowed("OP posts only")),
-				name: Some(Cow::Borrowed("Match thread opening posts only")),
+				id: Cow::Borrowed("group_threads"),
+				title: Some(Cow::Borrowed("Grouped By Threads")),
+				name: Some(Cow::Borrowed("Show one result per thread")),
+				..Default::default()
+			}
+			.into(),
+			TextFilter {
+				id: Cow::Borrowed("subject"),
+				title: Some(Cow::Borrowed("Subject")),
+				placeholder: Some(Cow::Borrowed("Thread subject")),
+				..Default::default()
+			}
+			.into(),
+			TextFilter {
+				id: Cow::Borrowed("filename"),
+				title: Some(Cow::Borrowed("Filename")),
+				placeholder: Some(Cow::Borrowed("e.g. ariel.jpg")),
 				..Default::default()
 			}
 			.into(),
@@ -410,11 +500,8 @@ fn parse_posts_as_threads(doc: &Document, images_only: bool) -> MangaPageResult 
 	let has_next_page = doc
 		.select(".paginate a, .pagination a")
 		.map(|els| {
-			els.into_iter().any(|a| {
-				a.text()
-					.map(|t| t.contains("Next"))
-					.unwrap_or(false)
-			})
+			els.into_iter()
+				.any(|a| a.text().map(|t| t.contains("Next")).unwrap_or(false))
 		})
 		.unwrap_or(false);
 

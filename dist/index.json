@@ -4,9 +4,9 @@
     {
       "id": "en.archiveofsins",
       "name": "Archive Of Sins",
-      "version": 1,
-      "iconURL": "icons/en.archiveofsins-v1.png",
-      "downloadURL": "sources/en.archiveofsins-v1.aix",
+      "version": 2,
+      "iconURL": "icons/en.archiveofsins-v2.png",
+      "downloadURL": "sources/en.archiveofsins-v2.aix",
       "languages": [
         "en"
       ],

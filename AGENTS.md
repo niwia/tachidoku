@@ -44,7 +44,7 @@ aidoku serve sources/*/*.aix
 | Source | Keiyoushi Path | Version | Key Implementation Notes |
 | --- | --- | --- | --- |
 | `akuma` | `src/all/akuma` | 11 | `__ddg2_` cookie, CSRF POST search + 419 retry, `Request::send_all` pages |
-| `archiveofsins` | `—` (custom) | 1 | FoolFuuka (`archiveofsins.com`) board/global search, `filter/image/`, thread images/GIFs + captions |
+| `archiveofsins` | `—` (custom) | 2 | FoolFuuka (`archiveofsins.com`) `POST` search, smart filters, thread images/GIFs + captions |
 | `asmhentai` | `src/all/asmhentai` | 3 | `GalleryAdults`, `/language/english/popular/`, `parseJSON` + `thumbs_loader.php` |
 | `doujiva` | `src/all/doujiva` | 2 | `/api/v1` JSON API |
 | `eahentai` | `src/en/eahentai` | 1 | `/api/image/...` JSON + HTML parsing |
