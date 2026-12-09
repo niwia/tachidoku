@@ -54,6 +54,19 @@
       "minAppVersion": "0.8.3"
     },
     {
+      "id": "en.pimpandhost",
+      "name": "PimpAndHost",
+      "version": 1,
+      "iconURL": "icons/en.pimpandhost-v1.png",
+      "downloadURL": "sources/en.pimpandhost-v1.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://pimpandhost.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
       "id": "multi.akuma",
       "name": "Akuma",
       "version": 11,

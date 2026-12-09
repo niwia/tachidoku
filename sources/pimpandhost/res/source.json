@@ -1,0 +1,19 @@
+{
+	"info": {
+		"id": "en.pimpandhost",
+		"name": "PimpAndHost",
+		"version": 1,
+		"url": "https://pimpandhost.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en"
+		]
+	},
+	"listings": [
+		{
+			"id": "trending",
+			"name": "Trending Albums"
+		}
+	]
+}

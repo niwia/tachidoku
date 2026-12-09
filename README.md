@@ -24,6 +24,7 @@ https://raw.githubusercontent.com/niwia/tachidoku/main/dist/index.min.json
 - `ImageFap`
 - `IMHentai`
 - `Naisho`
+- `PimpAndHost` (custom)
 - `PornPics`
 - `Rule34`
 - `SimplyHentai`
