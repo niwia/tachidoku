@@ -39,7 +39,7 @@ aidoku serve sources/*/*.aix
   ```
 - **GalleryAdults (`/popular/` 404s)**: On `asmhentai.com` and `hentaifox.com`, `/popular/` returns HTTP 404. Use `/language/english/popular/` instead. On `hentaifox.com`, `includes/sidebar.php` requires `X-Csrf-Token` + `Referer`, while `Top Rated` items are already present in `.middle_sidebar .item` on `/`.
 
-## Ported Sources (16)
+## Ported Sources (17)
 
 | Source | Keiyoushi Path | Version | Key Implementation Notes |
 | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ aidoku serve sources/*/*.aix
 | `hentainexus` | `src/en/hentainexus` | 22 | Base64 + stream-cipher `initReader` page decryption, 1 req/s rate limit |
 | `hentaipaw` | `src/all/hentaipaw` | 1 | Next.js `slides` JSON viewer extraction |
 | `hentairead` | `src/en/hentairead` | 4 | WP `admin-ajax` term lookup, collections, base64 page list |
+| `imagefap` | `—` (custom) | 1 | `gallery.php` search/filters/categories + `/photo/<id>/?idx=` `a[original]` full-res extraction |
 | `imhentai` | `src/all/imhentai` | 16 | `GalleryAdults` (`imhentai.to`) |
 | `naisho` | `src/all/naisho` | 1 | Livewire grid/trending + `x-data` reader extraction (`naisho.moe`) |
 | `pornpics` | `src/all/pornpics` | 2 | JSON gallery pagination + dynamic categories/tags/pornstars/channels |

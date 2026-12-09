@@ -41,6 +41,19 @@
       "minAppVersion": "0.8.3"
     },
     {
+      "id": "en.imagefap",
+      "name": "ImageFap",
+      "version": 1,
+      "iconURL": "icons/en.imagefap-v1.png",
+      "downloadURL": "sources/en.imagefap-v1.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://www.imagefap.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
       "id": "multi.akuma",
       "name": "Akuma",
       "version": 11,

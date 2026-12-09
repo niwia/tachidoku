@@ -21,6 +21,7 @@ https://raw.githubusercontent.com/niwia/tachidoku/main/dist/index.min.json
 - `HentaiNexus`
 - `HentaiPaw`
 - `HentaiRead`
+- `ImageFap`
 - `IMHentai`
 - `Naisho`
 - `PornPics`
