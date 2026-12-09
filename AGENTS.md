@@ -39,11 +39,12 @@ aidoku serve sources/*/*.aix
   ```
 - **GalleryAdults (`/popular/` 404s)**: On `asmhentai.com` and `hentaifox.com`, `/popular/` returns HTTP 404. Use `/language/english/popular/` instead. On `hentaifox.com`, `includes/sidebar.php` requires `X-Csrf-Token` + `Referer`, while `Top Rated` items are already present in `.middle_sidebar .item` on `/`.
 
-## Ported Sources (17)
+## Ported Sources (19)
 
 | Source | Keiyoushi Path | Version | Key Implementation Notes |
 | --- | --- | --- | --- |
 | `akuma` | `src/all/akuma` | 11 | `__ddg2_` cookie, CSRF POST search + 419 retry, `Request::send_all` pages |
+| `archiveofsins` | `—` (custom) | 1 | FoolFuuka (`archiveofsins.com`) board/global search, `filter/image/`, thread images/GIFs + captions |
 | `asmhentai` | `src/all/asmhentai` | 3 | `GalleryAdults`, `/language/english/popular/`, `parseJSON` + `thumbs_loader.php` |
 | `doujiva` | `src/all/doujiva` | 2 | `/api/v1` JSON API |
 | `eahentai` | `src/en/eahentai` | 1 | `/api/image/...` JSON + HTML parsing |

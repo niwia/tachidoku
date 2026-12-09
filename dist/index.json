@@ -2,6 +2,19 @@
   "name": "Library of Degens",
   "sources": [
     {
+      "id": "en.archiveofsins",
+      "name": "Archive Of Sins",
+      "version": 1,
+      "iconURL": "icons/en.archiveofsins-v1.png",
+      "downloadURL": "sources/en.archiveofsins-v1.aix",
+      "languages": [
+        "en"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://archiveofsins.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
       "id": "en.eahentai",
       "name": "EAHentai",
       "version": 1,

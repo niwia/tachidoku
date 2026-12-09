@@ -1,0 +1,35 @@
+{
+	"info": {
+		"id": "en.archiveofsins",
+		"name": "Archive Of Sins",
+		"version": 1,
+		"url": "https://archiveofsins.com",
+		"contentRating": 2,
+		"minAppVersion": "0.8.3",
+		"languages": [
+			"en"
+		]
+	},
+	"listings": [
+		{
+			"id": "s",
+			"name": "/s/ - Sexy Beautiful Women"
+		},
+		{
+			"id": "h",
+			"name": "/h/ - Hentai"
+		},
+		{
+			"id": "hc",
+			"name": "/hc/ - Hardcore"
+		},
+		{
+			"id": "u",
+			"name": "/u/ - Yuri"
+		},
+		{
+			"id": "r",
+			"name": "/r/ - Requests"
+		}
+	]
+}
