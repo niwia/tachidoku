@@ -2,7 +2,7 @@
 	"info": {
 		"id": "en.imagefap",
 		"name": "ImageFap",
-		"version": 1,
+		"version": 2,
 		"url": "https://www.imagefap.com",
 		"contentRating": 2,
 		"minAppVersion": "0.8.3",

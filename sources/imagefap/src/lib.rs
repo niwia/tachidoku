@@ -119,11 +119,12 @@ impl Source for ImageFap {
 			});
 		}
 
-		let mut sort = "date";
+		let mut sort_index: i32 = 0;
 		let mut order = "0";
 		let mut category = String::new();
 		let mut filter_size = String::new();
 		let mut filter_date = String::new();
+		let mut exact_match = false;
 
 		for filter in filters {
 			match filter {
@@ -132,11 +133,7 @@ impl Source for ImageFap {
 					index,
 					ascending,
 				} if id == "sort" => {
-					sort = match index {
-						1 => "quality",
-						2 => "pics",
-						_ => "date",
-					};
+					sort_index = index;
 					order = if ascending { "1" } else { "0" };
 				}
 				FilterValue::Select { id, value } if id == "category" => {
@@ -148,17 +145,33 @@ impl Source for ImageFap {
 				FilterValue::Select { id, value } if id == "date" => {
 					filter_date = value;
 				}
+				FilterValue::Check { id, value } if id == "exact" => {
+					exact_match = value == 1;
+				}
 				_ => {}
 			}
 		}
 
-		let mut url = format!(
-			"{BASE_URL}/gallery.php?type=1&gen=0&page={page}&sort={sort}&order={order}"
-		);
-		if !query_str.is_empty() {
-			url.push_str("&search=");
-			url.push_str(&encode_uri_component(&query_str));
-		}
+		let mut url = if sort_index == 0 && !query_str.is_empty() {
+			format!(
+				"{BASE_URL}/gallery.php?search={}&submitbutton=Search%21&page={page}",
+				encode_uri_component(&query_str)
+			)
+		} else {
+			let sort = match sort_index {
+				2 => "quality",
+				3 => "pics",
+				_ => "date",
+			};
+			let mut u = format!(
+				"{BASE_URL}/gallery.php?type=1&gen=0&page={page}&sort={sort}&order={order}"
+			);
+			if !query_str.is_empty() {
+				u.push_str("&search=");
+				u.push_str(&encode_uri_component(&query_str));
+			}
+			u
+		};
 		if !category.is_empty() {
 			url.push_str("&f=");
 			url.push_str(&encode_uri_component(&category));
@@ -173,7 +186,19 @@ impl Source for ImageFap {
 		}
 
 		let doc = get_html(&url)?;
-		Ok(parse_gallery_list(&doc))
+		let mut result = parse_gallery_list(&doc);
+		if exact_match && !query_str.is_empty() {
+			let words: Vec<String> = query_str
+				.to_lowercase()
+				.split_whitespace()
+				.map(String::from)
+				.collect();
+			result.entries.retain(|m| {
+				let title_lower = m.title.to_lowercase();
+				words.iter().all(|w| title_lower.contains(w.as_str()))
+			});
+		}
+		Ok(result)
 	}
 
 	fn get_manga_update(
@@ -411,6 +436,7 @@ impl DynamicFilters for ImageFap {
 				title: Some(Cow::Borrowed("Sort By")),
 				can_ascend: true,
 				options: vec![
+					Cow::Borrowed("Relevance"),
 					Cow::Borrowed("Added"),
 					Cow::Borrowed("Quality"),
 					Cow::Borrowed("Images"),
@@ -419,6 +445,13 @@ impl DynamicFilters for ImageFap {
 					index: 0,
 					ascending: false,
 				}),
+				..Default::default()
+			}
+			.into(),
+			aidoku::CheckFilter {
+				id: Cow::Borrowed("exact"),
+				title: Some(Cow::Borrowed("Exact Match")),
+				name: Some(Cow::Borrowed("Require all search words in title")),
 				..Default::default()
 			}
 			.into(),
